@@ -1,0 +1,206 @@
+---
+title: Customization
+description: Customize fikk okh to match your brand and workflow needs
+---
+
+## Branding and Themes
+
+fikk okh allows you to customize the appearance of your documentation to match your brand identity. From color schemes to custom domains, you can create a cohesive experience for your users.
+
+<Columns cols={3}>
+  <Card title="Color Themes" icon="palette" href="#themes">
+    Choose from pre-built themes or create custom color schemes.
+  </Card>
+  <Card title="Custom Domains" icon="globe" href="#domains">
+    Use your own domain for documentation URLs.
+  </Card>
+  <Card title="Branding Assets" icon="image" href="#assets">
+    Add logos, favicons, and other brand elements.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Customization options are available on all paid plans. Free plans include basic theming.
+</Callout>
+
+## Setting Up Custom Themes
+
+You can customize colors, fonts, and layout elements to match your brand guidelines.
+
+<Steps>
+  <Step title="Access Theme Settings" icon="settings">
+    Go to Project Settings > Appearance > Theme.
+  </Step>
+  <Step title="Choose Base Theme" icon="palette">
+    Select a pre-built theme as your starting point.
+  </Step>
+  <Step title="Customize Colors" icon="droplet">
+    Adjust primary, secondary, and accent colors.
+  </Step>
+  <Step title="Upload Assets" icon="upload">
+    Add your logo and favicon.
+  </Step>
+  <Step title="Preview Changes" icon="eye">
+    Use the live preview to see your customizations.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Light Theme" icon="sun">
+    Customize light mode appearance for daytime viewing.
+
+    <CodeGroup tabs="CSS,JSON">
+      ````css
+      /* Custom CSS for light theme */
+      :root {
+        --primary-color: #3B82F6;
+        --text-color: #1F2937;
+        --background-color: #FFFFFF;
+      }
+      ````
+      ````json
+      {
+        "light": {
+          "primary": "#3B82F6",
+          "text": "#1F2937",
+          "background": "#FFFFFF"
+        }
+      }
+      ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Dark Theme" icon="moon">
+    Configure dark mode for better readability in low light.
+
+    <CodeGroup tabs="CSS,JSON">
+      ````css
+      /* Custom CSS for dark theme */
+      :root {
+        --primary-color: #60A5FA;
+        --text-color: #F9FAFB;
+        --background-color: #111827;
+      }
+      ````
+      ````json
+      {
+        "dark": {
+          "primary": "#60A5FA",
+          "text": "#F9FAFB",
+          "background": "#111827"
+        }
+      }
+      ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Custom Domains
+
+Host your documentation on your own domain for a professional appearance.
+
+<Expandable title="Domain Setup Process" default-open="false">
+  1. Purchase a domain from a registrar
+  2. Add CNAME record pointing to fikkokh.com
+  3. Configure SSL certificate
+  4. Update DNS settings
+  5. Verify domain ownership
+</Expandable>
+
+<Callout kind="tip">
+  Custom domains are included with Pro and Enterprise plans.
+</Callout>
+
+## Advanced Customization
+
+For more control, use custom CSS and JavaScript.
+
+<ExpandableGroup>
+  <Expandable title="Custom CSS">
+    Add custom stylesheets to override default styling.
+
+    <CodeGroup tabs="CSS">
+      ````css
+      /* Custom navigation styling */
+      .navbar {
+        background: linear-gradient(90deg, #3B82F6, #1D4ED8);
+      }
+      
+      /* Custom button styles */
+      .btn-primary {
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      ````
+    </CodeGroup>
+  </Expandable>
+  <Expandable title="Custom JavaScript">
+    Add interactive elements and custom functionality.
+
+    <CodeGroup tabs="JavaScript">
+      ````javascript
+      // Custom analytics tracking
+      document.addEventListener('DOMContentLoaded', function() {
+        // Track page views
+        trackPageView(window.location.pathname);
+        
+        // Add custom event handlers
+        document.querySelectorAll('.custom-link').forEach(link => {
+          link.addEventListener('click', function() {
+            trackEvent('link_click', { href: this.href });
+          });
+        });
+      });
+      
+      function trackPageView(path) {
+        // Custom tracking implementation
+        console.log('Page view:', path);
+      }
+      
+      function trackEvent(event, data) {
+        // Send event to analytics service
+        console.log('Event:', event, data);
+      }
+      ````
+    </CodeGroup>
+  </Expandable>
+</ExpandableGroup>
+
+## Workflow Customization
+
+Adapt fikk okh to your team's workflow with custom fields, templates, and automation.
+
+<Columns cols={2}>
+  <Card title="Custom Fields" icon="list" href="#fields">
+    Add metadata fields to documents.
+  </Card>
+  <Card title="Templates" icon="file" href="#templates">
+    Create reusable document templates.
+  </Card>
+</Columns>
+
+<Steps>
+  <Step title="Define Custom Fields" icon="plus">
+    Add fields like "Review Status", "Target Audience", or "Last Updated".
+  </Step>
+  <Step title="Create Templates" icon="template">
+    Build templates for common document types.
+  </Step>
+  <Step title="Set Up Workflows" icon="git-branch">
+    Configure approval processes and notifications.
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+  Advanced customization features require careful planning to maintain usability.
+</Callout>
+
+## Best Practices
+
+- Keep customizations consistent with your brand guidelines
+- Test changes across different devices and browsers
+- Document your custom configurations for team members
+- Use version control for custom CSS and JavaScript files
+- Regularly review and update custom themes
+- Consider accessibility when choosing colors and fonts
+
+With these customization options, you can create a documentation experience that perfectly matches your organization's needs and brand identity.

@@ -1,0 +1,100 @@
+---
+title: Introduction
+description: Overview of fikk okh documentation platform and its core capabilities
+---
+
+## Welcome to fikk okh Documentation
+
+fikk okh provides a comprehensive documentation space where you can organize and manage all your project documentation efficiently. This platform serves as your central hub for creating, maintaining, and sharing technical documentation with your team and users.
+
+<Columns cols={3}>
+  <Card title="Quick Setup" icon="rocket" href="/docs/getting-started">
+    Get started in minutes with our step-by-step setup guide.
+  </Card>
+  <Card title="API Integration" icon="code" href="/docs/api-integration">
+    Integrate fikk okh with your existing tools and workflows.
+  </Card>
+  <Card title="Customization" icon="settings" href="/docs/customization">
+    Tailor the documentation experience to your needs.
+  </Card>
+</Columns>
+
+## Key Features
+
+fikk okh offers powerful features to streamline your documentation process. You can create structured documentation with rich content, including code examples, diagrams, and interactive elements. The platform supports multiple formats and provides version control for your docs.
+
+<Tabs>
+  <Tab title="Web Interface" icon="monitor">
+    Access fikk okh through an intuitive web interface that allows you to edit documentation in real-time. Collaborate with your team using built-in commenting and review features.
+
+    <Callout kind="info">
+      The web interface supports markdown editing with live preview.
+    </Callout>
+
+    <Steps>
+      <Step title="Sign Up" icon="user">
+        Create your account at fikk okh.
+      </Step>
+      <Step title="Create Project" icon="folder">
+        Set up a new documentation project.
+      </Step>
+      <Step title="Add Content" icon="file-text">
+        Start writing your documentation.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="API Access" icon="terminal">
+    Use our REST API to programmatically manage documentation. This is ideal for integrating fikk okh into your CI/CD pipelines or custom tools.
+
+    <CodeGroup tabs="cURL,Python">
+      ````bash
+      curl -X GET \
+        'https://api.fikkokh.com/v1/docs' \
+        -H 'Authorization: Bearer YOUR_TOKEN'
+      ````
+      ````python
+import requests
+
+response = requests.get(
+    'https://api.fikkokh.com/v1/docs',
+    headers={'Authorization': f'Bearer YOUR_TOKEN'}
+)
+print(response.json())
+      ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Capabilities" default-open="false">
+  fikk okh includes advanced features like custom themes, role-based access control, and extensive API support. You can export documentation in multiple formats and integrate with popular tools like Slack and GitHub.
+
+  <ExpandableGroup>
+    <Expandable title="Version Control Integration">
+      Connect your documentation to Git for version tracking and collaborative editing.
+    </Expandable>
+    <Expandable title="Search and Navigation">
+      Powerful search functionality helps users find information quickly.
+    </Expandable>
+  </ExpandableGroup>
+</Expandable>
+
+## Benefits
+
+With fikk okh, you can:
+- Centralize all project documentation in one place
+- Collaborate seamlessly with team members
+- Maintain version history for documentation changes
+- Publish docs automatically to your website
+- Integrate with your development workflow
+
+<Callout kind="tip">
+  Start by exploring our getting started guide to set up your first documentation project.
+</Callout>
+
+| Feature | Free Plan | Pro Plan |
+|---------|-----------|----------|
+| Projects | 5 | Unlimited |
+| Team Members | 3 | Unlimited |
+| API Access | Limited | Full |
+
+This platform is designed to scale with your documentation needs, from small teams to large organizations. Whether you're documenting APIs, user guides, or internal processes, fikk okh provides the tools you need to create professional documentation.

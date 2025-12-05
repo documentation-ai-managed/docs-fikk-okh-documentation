@@ -1,0 +1,226 @@
+---
+title: Troubleshooting
+description: Common issues and solutions for fikk okh documentation platform
+---
+
+## Common Issues
+
+This guide covers frequently encountered problems and their solutions. If you can't find your issue here, check our community forums or contact support.
+
+<ExpandableGroup>
+  <Expandable title="Login Problems">
+    If you're having trouble logging in, try these steps:
+    1. Clear your browser cache and cookies
+    2. Try a different browser or incognito mode
+    3. Reset your password if you've forgotten it
+    4. Check if your account is locked due to failed attempts
+    
+    <Callout kind="info">
+      Account lockouts are automatically lifted after 30 minutes.
+    </Callout>
+  </Expandable>
+  <Expandable title="Document Not Saving">
+    When your changes aren't being saved:
+    - Check your internet connection
+    - Ensure you have edit permissions for the document
+    - Try refreshing the page
+    - Clear browser cache if the issue persists
+    
+    <Callout kind="tip">
+      Documents are auto-saved every 30 seconds, but you can manually save with Ctrl+S.
+    </Callout>
+  </Expandable>
+  <Expandable title="Slow Performance">
+    If fikk okh feels slow:
+    - Close unnecessary browser tabs
+    - Disable browser extensions temporarily
+    - Check your internet speed
+    - Clear browser cache and cookies
+    - Try using a different device or network
+  </Expandable>
+  <Expandable title="Images Not Loading">
+    For image display issues:
+    - Verify the image URL is correct and accessible
+    - Check file format (supported: JPG, PNG, GIF, SVG)
+    - Ensure file size is under 10MB
+    - Try uploading the image again
+    - Check if your browser blocks mixed content
+  </Expandable>
+</ExpandableGroup>
+
+## API Issues
+
+Troubleshooting problems with the fikk okh API.
+
+<Columns cols={2}>
+  <Card title="Authentication Errors" icon="lock" href="#auth-errors">
+    Common authentication problems and fixes.
+  </Card>
+  <Card title="Rate Limiting" icon="clock" href="#rate-limits">
+    Dealing with API rate limits.
+  </Card>
+</Columns>
+
+<Callout kind="alert">
+  Always check the API status page for ongoing incidents that might affect your integrations.
+</Callout>
+
+<Steps>
+  <Step title="Check API Status" icon="activity">
+    Visit the status page at status.fikkokh.com to see if there are any ongoing issues.
+  </Step>
+  <Step title="Verify Credentials" icon="key">
+    Ensure your API token is valid and has the correct permissions.
+  </Step>
+  <Step title="Review Request Format" icon="file-text">
+    Check that your request headers and body are properly formatted.
+  </Step>
+  <Step title="Check Rate Limits" icon="gauge">
+    Monitor your API usage to avoid hitting rate limits.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="401 Unauthorized" icon="alert-triangle">
+    This error usually means your API token is invalid or expired.
+
+    <CodeGroup tabs="Error Response,Solution">
+      ````json
+      {
+        "error": "unauthorized",
+        "message": "Invalid or expired token"
+      }
+      ````
+      ````bash
+      # Generate a new token in your account settings
+      curl -X POST \
+        'https://api.fikkokh.com/v1/auth/token' \
+        -H 'Content-Type: application/json' \
+        -d '{"username":"your_username","password":"your_password"}'
+      ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="429 Too Many Requests" icon="clock">
+    You've exceeded the API rate limit.
+
+    <CodeGroup tabs="Error Response,Solution">
+      ````json
+      {
+        "error": "rate_limit_exceeded",
+        "message": "Too many requests",
+        "retry_after": 60
+      }
+      ````
+      ````python
+import time
+
+def api_call_with_retry(url, headers, max_retries=3):
+    for attempt in range(max_retries):
+        response = requests.get(url, headers=headers)
+        if response.status_code == 429:
+            retry_after = int(response.headers.get('Retry-After', 60))
+            time.sleep(retry_after)
+            continue
+        return response
+    raise Exception("Max retries exceeded")
+      ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="500 Internal Server Error" icon="x-circle">
+    A server-side error occurred. This is usually temporary.
+
+    <CodeGroup tabs="Error Response,Solution">
+      ````json
+      {
+        "error": "internal_error",
+        "message": "An unexpected error occurred"
+      }
+      ````
+      ````bash
+      # Wait a few minutes and retry
+      # If the error persists, contact support
+      sleep 300
+      curl -X GET \
+        'https://api.fikkokh.com/v1/projects' \
+        -H 'Authorization: Bearer YOUR_TOKEN'
+      ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Browser Compatibility
+
+fikk okh works best with modern browsers. Here's what we support:
+
+| Browser | Minimum Version | Recommended |
+|---------|-----------------|-------------|
+| Chrome | 90 | 100+ |
+| Firefox | 88 | 95+ |
+| Safari | 14 | 15+ |
+| Edge | 90 | 100+ |
+
+<Callout kind="info">
+  We recommend keeping your browser updated for the best experience and security.
+</Callout>
+
+## Performance Optimization
+
+Tips for improving fikk okh performance.
+
+<Expandable title="Browser Optimization" default-open="false">
+  - Enable hardware acceleration in browser settings
+  - Disable unnecessary browser extensions
+  - Clear cache and cookies regularly
+  - Use a stable internet connection
+  - Close other resource-intensive applications
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Document Optimization">
+    Large documents can slow down loading. Consider:
+    - Splitting large documents into smaller ones
+    - Optimizing images before uploading
+    - Using fewer complex elements on a single page
+    - Enabling lazy loading for images
+  </Expandable>
+  <Expandable title="Network Optimization">
+    Improve network performance by:
+    - Using a CDN for custom assets
+    - Compressing large files
+    - Implementing caching strategies
+    - Monitoring network latency
+  </Expandable>
+</ExpandableGroup>
+
+## Getting Help
+
+If you can't resolve an issue, here are your options:
+
+<Columns cols={3}>
+  <Card title="Community Forums" icon="users" href="https://community.fikkokh.com">
+    Ask questions and share solutions with other users.
+  </Card>
+  <Card title="Support Tickets" icon="message-square" href="https://support.fikkokh.com">
+    Submit a support ticket for personalized help.
+  </Card>
+  <Card title="Documentation" icon="book" href="/docs">
+    Search our documentation for more detailed guides.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  When reporting issues, include as much detail as possible: browser version, steps to reproduce, error messages, and screenshots.
+</Callout>
+
+## Preventive Measures
+
+Avoid common issues by following these best practices:
+- Keep your browser and operating system updated
+- Use strong, unique passwords
+- Enable two-factor authentication
+- Regularly back up important documents
+- Monitor your API usage to stay within limits
+- Test integrations in a development environment first
+- Keep documentation organized and well-structured
+
+By following this guide, you should be able to resolve most issues independently. For complex problems or bugs, our support team is always ready to help.

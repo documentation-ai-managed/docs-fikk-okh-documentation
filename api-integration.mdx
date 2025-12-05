@@ -1,0 +1,185 @@
+---
+title: API Integration
+description: Learn how to integrate fikk okh with your existing tools and workflows using our REST API
+---
+
+## Introduction to fikk okh API
+
+The fikk okh API allows you to programmatically manage your documentation. Whether you're building custom integrations, automating documentation updates, or connecting to your CI/CD pipeline, our API provides comprehensive access to all platform features. This guide covers authentication, core endpoints, and practical examples.
+
+<Callout kind="info">
+  All API requests require authentication using API tokens. Keep your tokens secure and never share them publicly.
+</Callout>
+
+## Authentication
+
+fikk okh uses Bearer token authentication for API access. You can generate tokens in your account settings under "API Tokens".
+
+<Steps>
+  <Step title="Generate Token" icon="key">
+    Go to Settings > API Tokens and click "Generate New Token". Give it a descriptive name and set appropriate permissions.
+  </Step>
+  <Step title="Secure Token" icon="lock">
+    Store the token securely. Use environment variables or a secure vault to manage tokens in production.
+  </Step>
+  <Step title="Use in Requests" icon="send">
+    Include the token in the Authorization header: `Authorization: Bearer YOUR_TOKEN`.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="cURL,Python,JavaScript">
+  ````bash
+  curl -X GET \
+    'https://api.fikkokh.com/v1/projects' \
+    -H 'Authorization: Bearer YOUR_TOKEN' \
+    -H 'Content-Type: application/json'
+  ````
+  ````python
+import requests
+
+headers = {
+    'Authorization': f'Bearer YOUR_TOKEN',
+    'Content-Type': 'application/json'
+}
+
+response = requests.get('https://api.fikkokh.com/v1/projects', headers=headers)
+print(response.json())
+  ````
+  ````javascript
+const response = await fetch('https://api.fikkokh.com/v1/projects', {
+  headers: {
+    'Authorization': `Bearer YOUR_TOKEN`,
+    'Content-Type': 'application/json'
+  }
+});
+
+const data = await response.json();
+console.log(data);
+  ````
+</CodeGroup>
+
+## Core Endpoints
+
+The API provides endpoints for managing projects, documents, users, and more. Here are the most commonly used endpoints.
+
+<Tabs>
+  <Tab title="Projects" icon="folder">
+    Manage documentation projects.
+    - `GET /v1/projects` - List all projects
+    - `POST /v1/projects` - Create a new project
+    - `GET /v1/projects/{id}` - Get project details
+    - `PUT /v1/projects/{id}` - Update project
+    - `DELETE /v1/projects/{id}` - Delete project
+  </Tab>
+  <Tab title="Documents" icon="file-text">
+    Work with individual documents.
+    - `GET /v1/projects/{id}/documents` - List project documents
+    - `POST /v1/projects/{id}/documents` - Create document
+    - `GET /v1/projects/{id}/documents/{docId}` - Get document
+    - `PUT /v1/projects/{id}/documents/{docId}` - Update document
+    - `DELETE /v1/projects/{id}/documents/{docId}` - Delete document
+  </Tab>
+  <Tab title="Users" icon="users">
+    Manage team members and permissions.
+    - `GET /v1/projects/{id}/users` - List project users
+    - `POST /v1/projects/{id}/users` - Invite user
+    - `PUT /v1/projects/{id}/users/{userId}` - Update user role
+    - `DELETE /v1/projects/{id}/users/{userId}` - Remove user
+  </Tab>
+</Tabs>
+
+<Columns cols={2}>
+  <Card title="Rate Limits" icon="clock" href="#rate-limits">
+    API rate limits and best practices.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="#webhooks">
+    Set up webhooks for real-time updates.
+  </Card>
+</Columns>
+
+## Practical Examples
+
+Let's look at some common integration scenarios.
+
+<Expandable title="CI/CD Integration" default-open="false">
+  Automatically update documentation when code changes.
+
+  <CodeGroup tabs="GitHub Actions,Shell Script">
+    ````yaml
+    name: Update Docs
+    on: push
+    jobs:
+      update-docs:
+        runs-on: ubuntu-latest
+        steps:
+          - uses: actions/checkout@v2
+          - name: Update fikk okh docs
+            run: |
+              curl -X PUT \
+                'https://api.fikkokh.com/v1/projects/PROJ_ID/documents/DOC_ID' \
+                -H 'Authorization: Bearer ${{ secrets.FIKKOKH_TOKEN }}' \
+                -H 'Content-Type: application/json' \
+                -d @docs/api.md
+    ````
+    ````bash
+    #!/bin/bash
+    PROJECT_ID="your_project_id"
+    DOC_ID="your_doc_id"
+    TOKEN="your_api_token"
+    
+    curl -X PUT \
+      "https://api.fikkokh.com/v1/projects/$PROJECT_ID/documents/$DOC_ID" \
+      -H "Authorization: Bearer $TOKEN" \
+      -H "Content-Type: application/json" \
+      -d @generated_docs.json
+    ````
+  </CodeGroup>
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Syncing with GitHub">
+    Keep documentation in sync with your GitHub repository using webhooks and API calls.
+  </Expandable>
+  <Expandable title="Automated Testing Docs">
+    Generate API documentation from test suites or OpenAPI specifications.
+  </Expandable>
+  <Expandable title="Slack Notifications">
+    Send notifications to Slack when documentation is updated.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+  Use the API sandbox environment for testing integrations before deploying to production.
+</Callout>
+
+## Error Handling
+
+The API returns standard HTTP status codes. Handle errors gracefully in your integrations.
+
+| Status Code | Meaning |
+|-------------|---------|
+| 200 | Success |
+| 201 | Created |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 429 | Too Many Requests |
+| 500 | Internal Server Error |
+
+<Callout kind="alert">
+  Always implement retry logic with exponential backoff for rate-limited requests.
+</Callout>
+
+## Best Practices
+
+Follow these guidelines for reliable integrations:
+- Use HTTPS for all API calls
+- Implement proper error handling and logging
+- Cache responses when appropriate
+- Respect rate limits and implement backoff strategies
+- Keep API tokens secure and rotate them regularly
+- Use webhooks instead of polling for real-time updates
+- Test integrations thoroughly before production deployment
+
+The fikk okh API is designed to be developer-friendly with comprehensive documentation and examples. Explore the full API reference for detailed endpoint specifications and advanced features.
